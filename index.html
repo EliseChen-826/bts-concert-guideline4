@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS Concert Guideline | ARMY 演唱會生存懶人包</title>
+    <style>
+        /* --- 基礎設定 --- */
+        :root {
+            --bts-purple: #8A55F8;
+            --bts-dark-purple: #5D32A8;
+            --sidebar-width: 260px;
+            --bg-color: #F8F9FA;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- 側邊欄 (Sidebar) --- */
+        .sidebar {
+            height: 100vh; /* 全高 */
+            width: var(--sidebar-width);
+            position: fixed; /* 固定位置 */
+            top: 0;
+            left: 0;
+            background: linear-gradient(160deg, var(--bts-dark-purple), var(--bts-purple));
+            color: white;
+            padding-top: 2rem;
+            overflow-y: auto; /* 內容太長可滾動 */
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 18px 24px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-left: 4px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: #FFD700; /* 金色亮點 */
+        }
+
+        .sidebar-menu .icon {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        /* --- 右側內容區 (Main Content) --- */
+        .main-content {
+            margin-left: var(--sidebar-width); /* 留出左邊空間 */
+            padding: 3rem 4rem;
+            max-width: 900px;
+        }
+
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            scroll-margin-top: 20px;
+        }
+
+        /* --- 響應式設計 (手機版) --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative; /* 改回正常流動 */
+                padding: 1.5rem 0 0 0;
+            }
+
+            .sidebar-header {
+                text-align: center;
+            }
+
+            .sidebar-menu {
+                display: flex; /* 變成橫向排列 */
+                overflow-x: auto; /* 可左右滑動 */
+                padding-bottom: 10px;
+                background: rgba(0,0,0,0.1);
+            }
+
+            .sidebar-menu a {
+                padding: 15px 20px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                white-space: nowrap; /* 不換行 */
+                flex-direction: column; /* 圖標在文字上方 */
+                font-size: 0.85rem;
+            }
+            
+            .sidebar-menu a:hover {
+                border-bottom-color: #FFD700;
+                background: transparent;
+            }
+            
+            .sidebar-menu .icon {
+                margin-right: 0;
+                margin-bottom: 5px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+        }
+
+        /* --- 內容樣式 (同前) --- */
+        h2 { color: var(--bts-purple); border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 0; }
+        h3 { color: var(--bts-dark-purple); margin-top: 2rem; border-left: 4px solid var(--bts-purple); padding-left: 10px; }
+        
+        .btn-link { display: inline-block; background: var(--bts-purple); color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9rem; margin: 5px 0; }
+        .btn-outline { background: transparent; border: 2px solid var(--bts-purple); color: var(--bts-purple); }
+        .alert { background: #fff3cd; color: #856404; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+        
+        .checklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; list-style: none; padding: 0; }
+        .checklist li { background: #fdfdfd; border: 1px solid #eee; padding: 10px; border-radius: 8px; display: flex; align-items: center; }
+        .checklist input { margin-right: 10px; accent-color: var(--bts-purple); transform: scale(1.2); }
+
+        details { margin-bottom: 15px; border: 1px solid #eee; border-radius: 8px; overflow: hidden; }
+        details summary { background: #f8f0ff; padding: 15px; cursor: pointer; font-weight: bold; list-style: none; position: relative; }
+        details summary::after { content: '+'; position: absolute; right: 20px; color: var(--bts-purple); }
+        details[open] summary::after { content: '-'; }
+        details .content { padding: 15px; background: white; border-top: 1px solid #eee; }
+
+        footer { margin-top: 3rem; color: #888; font-size: 0.9rem; text-align: center; border-top: 1px solid #eee; padding-top: 2rem; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>BTS Guide 💜</h1>
+            <p>ARMY 2026 World Tour<br>演唱會生存懶人包</p>
+        </div>
+        <nav>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="#membership">
+                        <span class="icon">💳</span> 會員購買
+                    </a>
+                </li>
+                <li>
+                    <a href="#tickets">
+                        <span class="icon">🎫</span> 搶票攻略
+                    </a>
+                </li>
+                <li>
+                    <a href="#view">
+                        <span class="icon">🏟️</span> 場地視野
+                    </a>
+                </li>
+                <li>
+                    <a href="#prep">
+                        <span class="icon">🎒</span> 事前準備
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        
+        <section id="membership">
+            <h2>💳 Weverse 會員購買疑難雜症</h2>
+            <p>想搶票，擁有官方會員 (ARMY Membership) 是最基本的門檻！</p>
+            <h3>1. 購買流程</h3>
+            <p><a href="https://www.dcard.tw/f/bts/p/259232719" target="_blank" class="btn-link">🔗 實用 Dcard 懶人包</a></p>
+            <div class="alert"><strong>💡 小撇步：</strong> 試試用「韓元 (KRW)」結帳，通常比美元便宜！</div>
+            <ol>
+                <li>下載 <strong>Weverse Shop App</strong> 並登入。</li>
+                <li>選擇 "Global" 或對應地區購買 Membership。</li>
+                <li><strong>重要：</strong> 付款後務必去 Weverse App 公告頁面點擊<strong>「優先購票申請 (Apply)」</strong>！</li>
+            </ol>
+            
+            <h3>2. 會員常見 QA</h3>
+            <details>
+                <summary>Q1: 買會員有什麼用？</summary>
+                <div class="content"><p>享有會員優先購票權。請記住自己的會員編號 (BA開頭)，購票時需要輸入。</p></div>
+            </details>
+            <details>
+                <summary>Q2: 刷卡了但怎麼確認成功？</summary>
+                <div class="content">
+                    <p>請檢查 Weverse Shop 的「訂單紀錄 (Order History)」或 Weverse 的「我的 Membership」是否有顯示卡面。如果商品頁還能讓你買，代表上次<strong>沒成功</strong>。</p>
+                </div>
+            </details>
+            <div class="alert" style="border-left-color: #d9534f; background-color: #f9dede;">
+                <strong>⚠️ 名字絕對不能錯：</strong> First Name / Last Name 必須跟<strong>護照</strong>一模一樣，填錯非常難改。
+            </div>
+        </section>
+
+        <section id="tickets">
+            <h2>🎫 各網站搶票攻略</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div>
+                    <h3>🇹🇼 拓元 (台灣)</h3>
+                    <p>台灣場次常用的售票系統。</p>
+                    <a href="https://lattekorea.com/tixcraft-ticket/" target="_blank" class="btn-link btn-outline">🔗 拓元攻略</a>
+                </div>
+                <div>
+                    <h3>🇰🇷 Interpark (韓國)</h3>
+                    <p>韓國場次常用的售票系統，需注意彈窗設定。</p>
+                    <a href="https://lattekorea.com/interpark/" target="_blank" class="btn-link btn-outline">🔗 Interpark 攻略</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="view">
+            <h2>🏟️ 場地視野參考</h2>
+            <p><strong>🇹🇼 台灣可能場地：</strong></p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="https://www.dcard.tw/f/entertainer/p/254992235" target="_blank" class="btn-link">🔗 高雄世運主場館</a>
+                <a href="https://www.dcard.tw/f/girls_generation/p/258292919" target="_blank" class="btn-link">🔗 台北大巨蛋</a>
+            </div>
+        </section>
+
+        <section id="prep">
+            <h2>🎒 事前準備 ＆ 當天注意事項</h2>
+            <h3>✅ 必備物品清單</h3>
+            <div class="alert"><strong>⚠️ 注意：</strong> 站區通常不可帶後背包，建議帶側背包。</div>
+            <ul class="checklist">
+                <li><label><input type="checkbox"> 演唱會門票</label></li>
+                <li><label><input type="checkbox"> <strong>護照 / 身分證</strong> (重要!)</label></li>
+                <li><label><input type="checkbox"> 阿米棒 + 備用電池</label></li>
+                <li><label><input type="checkbox"> 行動電源</label></li>
+                <li><label><input type="checkbox"> 水、喉糖</label></li>
+                <li><label><input type="checkbox"> 小糖果 / 麵包</label></li>
+                <li><label><input type="checkbox"> 生理用品</label></li>
+                <li><label><input type="checkbox"> 雨傘 / 雨衣</label></li>
+                <li><label><input type="checkbox"> 悠遊卡</label></li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>Created for ARMY 💜 Borahae<br>此網頁為粉絲自製整理，詳細資訊請以 Weverse 官方最新公告為準。</p>
+        </footer>
+    </main>
+
+</body>
+</html>
